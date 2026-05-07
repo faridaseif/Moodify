@@ -7,6 +7,19 @@ Built using **Python**, **Kivy**, **OpenCV**, and **DeepFace**, the project focu
 
 ---
 
+## 🎬 Demo
+watch full demo here:
+https://drive.google.com/file/d/17A_lkvNse91I-OTNVXsdCjdZnSdyfVbE/view?usp=sharing
+
+
+https://github.com/user-attachments/assets/e6588734-04eb-4671-9113-b6c1a1b04aa9
+
+
+
+
+
+---
+
 ## ✨ Features
 
 - Real-time facial emotion detection using webcam
@@ -34,8 +47,7 @@ The system currently detects and handles moods such as:
 - Angry
 - Neutral
 - Surprise
-- Calm
-- Energetic
+- Fear
 
 Each mood maps to a different playlist experience.
 
@@ -140,19 +152,6 @@ python main.py
 
 ---
 
-## 🔮 Future Improvements
-
-- Spotify API integration
-- Online playlist fetching
-- Advanced recommendation system
-- User authentication system
-- Playlist saving and favorites
-- Emotion history analytics
-- Mobile application version
-- Voice assistant integration
-
----
-
 ## 📚 Learning Outcomes
 
 This project helped strengthen skills in:
@@ -165,22 +164,3 @@ This project helped strengthen skills in:
 - Event-driven programming
 - Kivy framework development
 
----
-
-## 👥 Team Project
-
-Developed as a collaborative academic project focused on combining artificial intelligence with interactive multimedia applications.
-
----
-
-## 🎬 Demo
-
-The project includes:
-
-- Real-time emotion detection
-- Interactive UI navigation
-- Mood-based playlists
-- Functional music player workflow
-- Live webcam integration
-
----
