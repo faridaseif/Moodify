@@ -1,0 +1,115 @@
+ScreenManager:
+    LoginScreen:
+
+<LoginScreen>:
+    name: "login"
+
+    FloatLayout:
+
+        # Background
+        canvas.before:
+            Color:
+                rgba: 0.03, 0.03, 0.06, 1
+            Rectangle:
+                size: self.size
+                pos: self.pos
+
+        # Logo
+        Image:
+            source: "assets/logo.png"
+            size_hint: None, None
+            size: "110dp", "110dp"
+            pos_hint: {"center_x": 0.5, "center_y": 0.78}
+
+        # App Name
+        Label:
+            text: "Moodify"
+            font_size: "34sp"
+            bold: True
+            pos_hint: {"center_x": 0.5, "center_y": 0.69}
+            color: 0.6, 0.8, 1, 1
+
+        # Subtitle
+        Label:
+            text: "Music that understand your emotions"
+            font_size: "14sp"
+            pos_hint: {"center_x": 0.5, "center_y": 0.64}
+            color: 0.75, 0.75, 0.75, 1
+
+        # Glass Card
+        BoxLayout:
+            orientation: "vertical"
+            size_hint: 0.8, 0.28
+            pos_hint: {"center_x": 0.5, "center_y": 0.45}
+            padding: 35
+            spacing: 22
+
+            canvas.before:
+                Color:
+                    rgba: 0.12, 0.08, 0.22, 0.95
+                RoundedRectangle:
+                    size: self.size
+                    pos: self.pos
+                    radius: [30]
+
+            TextInput:
+                id: username
+                hint_text: "Enter Your Name"
+                size_hint_y: None
+                height: "48dp"
+                background_normal: ""
+                background_active: ""
+                background_color: 0.2, 0.15, 0.3, 1
+                foreground_color: 1, 1, 1, 1
+                padding: [18, 14]
+                multiline: False
+
+            # --- CORRECTION: Button Refactored to use Image and Text ---
+            Button:
+                size_hint_y: None
+                height: "54dp"
+                background_normal: ""
+                background_color: 0.75, 0.35, 0.85, 1
+                on_press: app.go_to_emotion(username.text)
+                
+                # Nested BoxLayout for icon and text alignment
+                BoxLayout:
+                    size: self.parent.size
+                    pos: self.parent.pos
+                    spacing: 10
+                    orientation: 'horizontal'
+                    
+                    # 1. Left Spacer (for centering the content)
+                    Widget:
+                        size_hint_x: 0.15 
+
+                    # 2. Image Icon
+                    Image:
+                        source: "assets/arrow.png" # <--- Requires this image file
+                        size_hint_x: None
+                        width: "24dp"
+                        allow_stretch: True
+                        keep_ratio: True
+                        
+                    # 3. Text Label
+                    Label:
+                        text: "Get Started"
+                        font_size: "18sp"
+                        color: 1, 1, 1, 1
+                        size_hint_x: None
+                        width: self.texture_size[0] + 5 
+
+                    # 4. Right Spacer
+                    Widget:
+                        size_hint_x: 0.1
+            # --- END OF BUTTON CORRECTION ---
+
+        # Emotion Icons (Images instead of emojis)
+        BoxLayout:
+            size_hint: 0.5, 0.08
+            pos_hint: {"center_x": 0.5, "y": 0.05}
+            spacing: 35
+
+            Image:
+                source: "assets/emojis.png"
+            

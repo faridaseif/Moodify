@@ -1,0 +1,250 @@
+# musicplayer.kv - FINAL VERSION MATCHING PROTOTYPE VISUALS
+
+<MusicPlayerScreen>:
+    name: 'music_player_screen'
+    
+    # Background
+    canvas.before:
+        Color:
+            rgba: 0.03, 0.03, 0.06, 1
+        Rectangle:
+            size: self.size
+            pos: self.pos
+            
+    FloatLayout:
+        
+        # --- 1. Top Bar (Visual Match) ---
+        BoxLayout:
+            size_hint: 1, 0.12
+            pos_hint: {"top": 1}
+            padding: [20, 10, 20, 10]
+            spacing: 15
+
+            # 1. Back Button
+            Button:
+                text: '⬅'
+                font_size: '22sp'
+                size_hint: None, None
+                size: '40dp', '40dp'
+                background_normal: ''
+                background_color: 0.22, 0.15, 0.35, 1
+                on_release: app.root.current = 'playlist_screen'
+
+            # 2. Title and Username
+            BoxLayout:
+                orientation: "vertical"
+                padding: [10, 0, 0, 0]
+                Label:
+                    text: "Moodify"
+                    font_size: "18sp"
+                    halign: 'left'
+                    text_size: self.size
+                Label:
+                    text: f"Hi, {root.playlist_user_name}!" 
+                    font_size: "14sp"
+                    halign: 'left'
+                    text_size: self.size
+            
+            # 3. Profile Icon/Logo
+            Image:
+                source: "assets/logo.png" 
+                size_hint: None, None
+                size: '40dp', '40dp'
+
+        # --- 2. Now Playing Header (Fixed Spacing) ---
+        Label:
+            text: "Now playing"
+            font_size: '24sp'
+            pos_hint: {"x": 0.05, "center_y": 0.84} 
+            size_hint_x: 0.9
+            halign: 'left'
+            text_size: self.size
+        
+        # VITAL FIX 3: Current Mood Label (Moved UP to be above the Song Info)
+        Label:
+            text: f"{root.current_mood} mood" 
+            font_size: '16sp'
+            color: 0.7, 0.7, 0.7, 1
+            pos_hint: {"x": 0.05, "center_y": 1.32} 
+            size_hint_x: 0.9
+            halign: 'left'
+            text_size: self.size
+
+        # --- 3. Album Art (VITAL FIX 1: Removed White Box/Inner Canvas) ---
+        BoxLayout:
+            size_hint: 0.7, 0.30
+            pos_hint: {"center_x": 0.5, "center_y": 0.64}
+            
+            # This container draws the large purple rounded background.
+            canvas.before:
+                Color:
+                    rgba: 0.22, 0.15, 0.35, 1
+                RoundedRectangle:
+                    size: self.size
+                    pos: self.pos
+                    radius: [30]
+            
+            # This inner Image is responsible for the actual display (e.g., the white ring graphic)
+            # By removing the inner canvas, we remove the unwanted white box.
+            Image:
+                # Assuming 'assets/album_art.png' or a similar asset holds the ring design
+                source: "assets/ring.png" 
+                size_hint: 0.9, 0.9 
+                pos_hint: {"center_x": 0.5, "center_y": 0.5}
+
+        # --- 4. Song Info (VITAL FIX 2: Moved DOWN to be under the box) ---
+        Label:
+            text: root.current_song_title
+            font_size: '24sp'
+            pos_hint: {"center_x": 0.5, "center_y": 0.44} 
+        Label:
+            text: root.current_song_artist
+            font_size: '16sp'
+            color: 0.7, 0.7, 0.7, 1
+            pos_hint: {"center_x": 0.5, "center_y": 0.40} 
+
+        # --- 5. Time Slider (Moved higher for proper spacing) ---
+        BoxLayout:
+            size_hint: 0.85, None
+            height: '40dp'
+            pos_hint: {"center_x": 0.5, "center_y": 0.30} 
+            padding: 5
+            spacing: 10
+            
+            Label:
+                text: root.format_time(root.current_song_position)
+                size_hint_x: None
+                width: '40dp'
+            
+            Slider:
+                id: time_slider
+                min: 0
+                max: root.max_song_duration
+                value: root.current_song_position
+                on_value: root.set_song_position(self.value)
+
+            Label:
+                text: root.format_time(root.max_song_duration)
+                size_hint_x: None
+                width: '40dp'
+
+        # --- 6. Playback Controls (Corrected Y position) ---
+        BoxLayout:
+            size_hint: 0.6, None
+            height: '60dp'
+            pos_hint: {"center_x": 0.5, "center_y": 0.18} 
+            spacing: 30
+            
+            # 1. Like Button (Heart)
+            Button:
+                background_normal: ''
+                background_color: 0, 0, 0, 0
+                Image:
+                    source: 'assets/heart.png'
+                    center: self.parent.center
+                    size_hint: None, None
+                    size: '26dp', '26dp'
+                    color: 0.75, 0.35, 0.85, 1
+                    
+            # 2. Skip Back
+            Button:
+                background_normal: ''
+                background_color: 0, 0, 0, 0
+                on_release: print('Skip Back')
+                Image:
+                    source: 'assets/backward.png'
+                    center: self.parent.center
+                    size_hint: None, None
+                    size: '28dp', '28dp'
+            
+            # 3. Play / Pause Button (Large center button)
+            Button:
+                id: play_pause_button_container 
+                size_hint_x: None
+                width: '60dp'
+                background_normal: ''
+                background_color: 0.75, 0.35, 0.85, 1
+                on_release: root.play_pause_toggle()
+                Image:
+                    id: play_icon 
+                    source: 'assets/play.png' 
+                    center: self.parent.center
+                    size_hint: None, None
+                    size: '32dp', '32dp'
+                    color: 1, 1, 1, 1 
+                    
+            # 4. Skip Forward
+            Button:
+                background_normal: ''
+                background_color: 0, 0, 0, 0
+                on_release: print('Skip Forward')
+                Image:
+                    source: 'assets/Forward.png'
+                    center: self.parent.center
+                    size_hint: None, None
+                    size: '28dp', '28dp'
+                    
+            # 5. More Options (Three Dots)
+            Button:
+                background_normal: ''
+                background_color: 0, 0, 0, 0
+                Image:
+                    source: 'assets/icons/more.png'
+                    center: self.parent.center
+                    size_hint: None, None
+                    size: '24dp', '24dp'
+                    color: 0.75, 0.35, 0.85, 1
+                    
+        # --- 7. Up Next Card ---
+        BoxLayout:
+            size_hint: 0.9, 0.1
+            pos_hint: {"center_x": 0.5, "y": 0.04}
+            orientation: 'vertical'
+            padding: 10
+            spacing: 5
+            
+            Label:
+                text: "Up next"
+                font_size: '14sp'
+                halign: 'left'
+                text_size: self.size
+                size_hint_y: None
+                height: self.texture_size[1]
+                
+            BoxLayout:
+                size_hint_y: None
+                height: '45dp'
+                padding: 10
+                canvas.before:
+                    Color:
+                        rgba: 0.22, 0.15, 0.35, 1
+                    RoundedRectangle:
+                        size: self.size
+                        pos: self.pos
+                        radius: [15]
+
+                Image:
+                    source: 'assets/musicc.png' 
+                    size_hint_x: None
+                    width: '30dp'
+
+                BoxLayout:
+                    orientation: 'vertical'
+                    padding: [5, 0, 0, 0]
+                    Label:
+                        text: "Happy" 
+                        halign: 'left'
+                        text_size: self.size
+                    Label:
+                        text: "Pharrell Williams" 
+                        font_size: '12sp'
+                        color: 0.7, 0.7, 0.7, 1
+                        halign: 'left'
+                        text_size: self.size
+
+<Slider>:
+    background_width: '4dp'
+    background_color: 0.2, 0.15, 0.3, 1
+    background_disabled_width: '4dp'
+    background_disabled_color: 0.75, 0.35, 0.85, 1 
+    color: 0.75, 0.35, 0.85, 1
